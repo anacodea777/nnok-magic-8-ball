@@ -100,7 +100,7 @@ clean_status_bar
 adb shell "input tap $BALL; for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16; do screencap -p /sdcard/burst_\$i.png; done"
 for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16; do adb exec-out cat /sdcard/burst_$i.png > "$OUT/burst_$i.png"; done
 sleep 4
-shot 03_tapped_en 1
+shot 03_tapped_en 1  # final frame of the real tap; the README uses burst frames 02 and 04 instead
 adb shell settings put global animator_duration_scale 1
 
 launch_answer 0
