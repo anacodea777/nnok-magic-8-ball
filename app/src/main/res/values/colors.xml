@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Taken from the NNOK logo: orange and white letters with a red outline, on black. -->
+    <color name="brand_black">#000000</color>
+    <color name="brand_orange">#EC6D02</color>
+    <color name="brand_red">#D6101A</color>
+    <color name="surface">#1A1010</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#D8CFC8</color>
+    <color name="ic_launcher_background">#000000</color>
+</resources>

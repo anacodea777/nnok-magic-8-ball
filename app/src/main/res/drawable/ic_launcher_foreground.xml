@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A black 8-ball with a red rim; its window shows the orange answer triangle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Ball. -->
+    <path
+        android:pathData="M24,54a30,30 0,1 0,60 0a30,30 0,1 0,-60 0z"
+        android:strokeColor="#D6101A"
+        android:strokeWidth="2">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="44"
+                android:centerY="42"
+                android:endColor="#000000"
+                android:gradientRadius="46"
+                android:startColor="#5A5454"
+                android:type="radial" />
+        </aapt:attr>
+    </path>
+
+    <!-- Shine. -->
+    <path
+        android:fillAlpha="0.35"
+        android:fillColor="#FFFFFF"
+        android:pathData="M33.6,42a12,6 -30,1 0,20.8 -12a12,6 -30,1 0,-20.8 12z" />
+
+    <!-- Window. -->
+    <path
+        android:fillColor="#120C1C"
+        android:pathData="M39,54a15,15 0,1 0,30 0a15,15 0,1 0,-30 0z"
+        android:strokeColor="#2A2A2E"
+        android:strokeWidth="2.5" />
+
+    <!-- Answer triangle. -->
+    <path
+        android:pathData="M54,42.5L64.4,60.5L43.6,60.5Z"
+        android:strokeColor="#D6101A"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.6">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#D95500"
+                android:endX="54"
+                android:endY="60.5"
+                android:startColor="#FF9A1F"
+                android:startX="54"
+                android:startY="42.5"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+</vector>

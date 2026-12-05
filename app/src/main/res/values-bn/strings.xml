@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title_word">ম্যাজিক ৮-বল</string>
+
+    <string name="hint_idle">হ্যাঁ বা না-র একটি প্রশ্ন মনে মনে ভাবো,\nতারপর ফোন ঝাঁকাও বা বলে ট্যাপ করো।</string>
+    <string name="hint_idle_tap">হ্যাঁ বা না-র একটি প্রশ্ন মনে মনে ভাবো,\nতারপর বলে ট্যাপ করো।</string>
+    <string name="hint_shaking">বল ভাবছে…</string>
+    <string name="hint_again">আরেকটি প্রশ্নের জন্য ঝাঁকাও বা ট্যাপ করো।</string>
+    <string name="hint_again_tap">আরেকটি প্রশ্নের জন্য ট্যাপ করো।</string>
+
+    <string name="ball_desc">ম্যাজিক ৮-বল। জিজ্ঞেস করতে ট্যাপ করো।</string>
+    <string name="answer_desc">উত্তর: %1$s। আবার জিজ্ঞেস করতে ট্যাপ করো।</string>
+
+    <string-array name="answers">
+        <item>এটা নিশ্চিত</item>
+        <item>নিঃসন্দেহে তাই</item>
+        <item>কোনো সন্দেহ নেই</item>
+        <item>হ্যাঁ, অবশ্যই</item>
+        <item>এর ওপর ভরসা রাখতে পারো</item>
+        <item>আমার মতে, হ্যাঁ</item>
+        <item>খুব সম্ভবত</item>
+        <item>লক্ষণ ভালো</item>
+        <item>হ্যাঁ</item>
+        <item>সব লক্ষণ বলছে হ্যাঁ</item>
+        <item>উত্তর অস্পষ্ট, আবার চেষ্টা করো</item>
+        <item>পরে আবার জিজ্ঞেস করো</item>
+        <item>এখন না বলাই ভালো</item>
+        <item>এখন বলা যাচ্ছে না</item>
+        <item>মন দিয়ে আবার জিজ্ঞেস করো</item>
+        <item>এর ওপর ভরসা কোরো না</item>
+        <item>আমার উত্তর, না</item>
+        <item>আমার সূত্র বলছে না</item>
+        <item>লক্ষণ ভালো নয়</item>
+        <item>খুবই সন্দেহজনক</item>
+    </string-array>
+
+    <string name="language">ভাষা</string>
+</resources>

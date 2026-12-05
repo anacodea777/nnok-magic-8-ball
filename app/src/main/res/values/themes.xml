@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NnokMagic" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/brand_orange</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">@color/brand_red</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="android:colorBackground">@color/brand_black</item>
+        <item name="android:windowBackground">@color/brand_black</item>
+        <item name="android:statusBarColor">@color/brand_black</item>
+        <item name="android:navigationBarColor">@color/brand_black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.NnokMagic.Overflow</item>
+    </style>
+
+    <style name="Widget.NnokMagic.Overflow" parent="Widget.AppCompat.ActionButton.Overflow">
+        <item name="android:tint">#FFFFFF</item>
+    </style>
+</resources>
