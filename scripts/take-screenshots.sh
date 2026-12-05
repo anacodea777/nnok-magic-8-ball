@@ -87,13 +87,16 @@ adb shell pm clear "$PKG" >/dev/null
 adb shell cmd locale set-app-locales "$PKG" --locales en
 launch
 for i in 1 2 3; do sleep 5; dismiss_anr; done
-shot 01_home_en 2
 
 # A real tap, slowed down 8x so a burst of screencaps (about 1 s each on swiftshader)
-# catches the shake and the fade-in. Pick the frames by eye afterwards.
+# catches the shake and the fade-in. The scale is read when the app starts, so relaunch.
+# Pick the frames by eye afterwards.
+adb shell settings put global animator_duration_scale 8
+launch
+sleep 3
+dismiss_anr
 BALL=$(find_view ball)
 clean_status_bar
-adb shell settings put global animator_duration_scale 8
 adb shell "input tap $BALL; for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16; do screencap -p /sdcard/burst_\$i.png; done"
 for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16; do adb exec-out cat /sdcard/burst_$i.png > "$OUT/burst_$i.png"; done
 sleep 4
@@ -117,6 +120,10 @@ sleep 2
 tap none "Language"
 shot 07_language_en 3
 adb shell input keyevent KEYCODE_BACK
+
+# Home last: by now the launcher's post-boot "isn't responding" dialog is gone.
+launch
+shot 01_home_en 3
 
 # ---- Bengali ----
 adb shell cmd locale set-app-locales "$PKG" --locales bn

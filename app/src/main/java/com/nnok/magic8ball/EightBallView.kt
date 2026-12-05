@@ -126,8 +126,8 @@ class EightBallView @JvmOverloads constructor(
         cx = w / 2f
         cy = h / 2f
         radius = min(w, h) * 0.40f
-        windowR = radius * 0.50f
-        triR = radius * 0.44f
+        windowR = radius * 0.58f
+        triR = radius * 0.52f
 
         glowPaint.shader = RadialGradient(
             cx, cy, radius * 1.22f,
@@ -157,8 +157,8 @@ class EightBallView @JvmOverloads constructor(
         windowInnerPaint.strokeWidth = radius * 0.012f
         windowInnerPaint.color = Color.argb(160, 0xD6, 0x10, 0x1A)
 
-        eightFill.textSize = radius * 0.62f
-        eightStroke.textSize = radius * 0.62f
+        eightFill.textSize = radius * 0.72f
+        eightStroke.textSize = radius * 0.72f
         eightStroke.strokeWidth = radius * 0.05f
 
         // Equilateral triangle pointing up, centred on (0, 0); drawn translated to the centre.
@@ -184,9 +184,9 @@ class EightBallView @JvmOverloads constructor(
             textLayout = null
             return
         }
-        val width = (triR * 1.05f).toInt()
+        val width = (triR * 0.98f).toInt()
         val maxHeight = triR * 0.78f
-        var size = radius * 0.16f
+        var size = radius * 0.15f
         var layout: StaticLayout
         while (true) {
             textPaint.textSize = size
@@ -195,9 +195,9 @@ class EightBallView @JvmOverloads constructor(
                 .setIncludePad(false)
                 .setLineSpacing(0f, 0.95f)
                 .build()
-            var widest = 0f
-            for (i in 0 until layout.lineCount) widest = maxOf(widest, layout.getLineWidth(i))
-            if ((layout.height <= maxHeight && widest <= width) || size < radius * 0.07f) break
+            // Never split a word across lines: every word must fit the width on its own.
+            val widestWord = text.split(' ').maxOf { textPaint.measureText(it) }
+            if ((layout.height <= maxHeight && widestWord <= width) || size < radius * 0.06f) break
             size *= 0.92f
         }
         textLayout = layout

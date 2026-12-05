@@ -35,11 +35,9 @@ class MainActivity : AppCompatActivity() {
         // Keep the answer on screen across a language switch (the activity is recreated).
         val saved = savedInstanceState?.getInt(KEY_ANSWER, -1) ?: -1
         if (saved >= 0) ball.post { ball.showAnswer(saved) }
-        updateHint(ball.state)
-
         sensorManager = getSystemService()
         accelerometer = sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
-        if (accelerometer == null) hint.setText(R.string.hint_idle_tap)
+        updateHint(ball.state)
 
         // Debug builds can show a fixed answer for screenshots; release builds do nothing.
         DemoHook.apply(this, intent)

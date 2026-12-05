@@ -14,16 +14,16 @@ LOGO = ROOT / "docs" / "logo.png"
 OUT = ROOT / "docs" / "banner.png"
 
 W, H = 1600, 900
-ACCENT = (230, 168, 255)
-VIOLET = (155, 61, 240)
+ACCENT = (236, 109, 2)
+RED = (214, 16, 26)
 
 
 def background():
-    img = Image.new("RGBA", (W, H), (6, 2, 12, 255))
+    img = Image.new("RGBA", (W, H), (4, 2, 2, 255))
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     g = ImageDraw.Draw(glow)
-    g.ellipse((780, 60, 1640, 920), fill=(155, 61, 240, 90))
-    g.ellipse((-260, 560, 380, 1200), fill=(106, 18, 217, 60))
+    g.ellipse((780, 60, 1640, 920), fill=(214, 16, 26, 85))
+    g.ellipse((-260, 560, 380, 1200), fill=(236, 109, 2, 60))
     img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(120)))
     return img
 
@@ -39,7 +39,7 @@ def phone(path, height):
     frame = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(frame)
     d.rounded_rectangle((0, 0, w - 1, h - 1), radius + bezel, fill=(40, 40, 40, 255),
-                        outline=(230, 168, 255, 170), width=2)
+                        outline=(236, 109, 2, 170), width=2)
     mask = Image.new("L", shot.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, shot.width - 1, shot.height - 1), radius, fill=255)
     frame.paste(shot, (bezel, bezel), mask)
@@ -60,14 +60,14 @@ def main():
     ap.add_argument("--font", default="C:/Windows/Fonts/segoeui.ttf")
     ap.add_argument("--font-bold", default="C:/Windows/Fonts/segoeuib.ttf")
     ap.add_argument("--font-bengali", default="C:/Windows/Fonts/Nirmala.ttc")
-    ap.add_argument("--shots", nargs=3, default=["09_winner_bn.png", "06_teams3_en.png", "04_winner_en.png"],
+    ap.add_argument("--shots", nargs=3, default=["09_answer_bn.png", "06_no_en.png", "04_certain_en.png"],
                     help="left, right and centre screenshot")
     args = ap.parse_args()
 
     canvas = background()
 
     logo = Image.open(LOGO).convert("RGBA")
-    logo.thumbnail((640, 300), Image.LANCZOS)
+    logo.thumbnail((620, 240), Image.LANCZOS)
     canvas.alpha_composite(logo, (80, 120))
 
     d = ImageDraw.Draw(canvas)
@@ -77,12 +77,12 @@ def main():
 
     x = 84
     y = 120 + logo.height + 20
-    d.text((x, y), "FINGER CHOOSER", font=title, fill=ACCENT)
-    d.text((x, y + 92), "Everyone puts a finger down. One gets picked.", font=sub, fill=(220, 220, 220))
+    d.text((x, y), "MAGIC 8-BALL", font=title, fill=ACCENT)
+    d.text((x, y + 92), "Ask a yes-or-no question. Shake or tap for the answer.", font=sub, fill=(220, 220, 220))
 
     y += 160
     cx = x
-    for label in ("1 winner", "2 or 3 teams", "Up to 10 fingers", "No permissions", "English + বাংলা"):
+    for label in ("Shake or tap", "20 answers", "Offline", "No permissions", "English + বাংলা"):
         f = chip
         if any("ঀ" <= c <= "৿" for c in label):  # Bengali needs a font that has it
             try:
@@ -92,7 +92,7 @@ def main():
         tw = d.textlength(label, font=f)
         if cx + tw + 44 > 760:
             cx, y = x, y + 70
-        d.rounded_rectangle((cx, y, cx + tw + 44, y + 54), 27, fill=(24, 10, 40, 255), outline=VIOLET, width=2)
+        d.rounded_rectangle((cx, y, cx + tw + 44, y + 54), 27, fill=(36, 12, 8, 255), outline=RED, width=2)
         d.text((cx + 22, y + 9), label, font=f, fill="white")
         cx += tw + 44 + 14
 
