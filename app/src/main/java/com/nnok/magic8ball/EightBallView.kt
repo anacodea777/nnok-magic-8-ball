@@ -28,9 +28,9 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * The Magic 8-Ball, drawn on a Canvas.
+ * The answer ball, drawn on a Canvas.
  *
- * Idle: a white disc with an orange "8". [ask] shakes the ball, the disc gives way to
+ * Idle: a white disc with an orange "?". [ask] shakes the ball, the disc gives way to
  * the dark answer window, then an orange triangle with the answer fades in.
  * Every shader and path is built in [onSizeChanged], so drawing allocates nothing.
  */
@@ -336,8 +336,8 @@ class EightBallView @JvmOverloads constructor(
             eightStroke.alpha = a
             canvas.drawCircle(cx, cy, windowR, discPaint)
             val baseline = cy - (eightFill.descent() + eightFill.ascent()) / 2f
-            canvas.drawText("8", cx, baseline, eightStroke)
-            canvas.drawText("8", cx, baseline, eightFill)
+            canvas.drawText("?", cx, baseline, eightStroke)
+            canvas.drawText("?", cx, baseline, eightFill)
         }
         canvas.restore()
     }

@@ -1,0 +1,38 @@
+name: Release APK
+
+# Builds a signed release APK.
+on:
+  push:
+    branches: [answer-ball]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build and check
+        env:
+          KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_B64 }}
+          RELEASE_PASSWORD: ${{ secrets.RELEASE_PASSWORD }}
+        run: |
+          export RELEASE_KEYSTORE="$RUNNER_TEMP/release.p12"
+          echo "$KEYSTORE_B64" | base64 -d > "$RELEASE_KEYSTORE"
+          gradle assembleRelease --no-daemon
+          rm "$RELEASE_KEYSTORE"
+          APK=app/build/outputs/apk/release/app-release.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          "$BT"apksigner verify --print-certs "$APK"
+          "$BT"aapt2 dump badging "$APK" | grep -E "^package|^application-label|debuggable"
+          "$BT"aapt2 dump permissions "$APK" | tee permissions.txt
+          if grep -q permission permissions.txt; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nnok-answer-ball-release-apk
+          path: app/build/outputs/apk/release/app-release.apk

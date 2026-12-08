@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">NNOK Magic 8-Ball</string>
-    <string name="title_word">Magic 8-Ball</string>
+    <string name="app_name" translatable="false">NNOK Answer Ball</string>
+    <string name="title_word">Answer Ball</string>
 
     <string name="hint_idle">Think of a yes-or-no question,\nthen shake your phone or tap the ball.</string>
     <string name="hint_idle_tap">Think of a yes-or-no question,\nthen tap the ball.</string>
@@ -9,30 +9,30 @@
     <string name="hint_again">Shake or tap to ask another question.</string>
     <string name="hint_again_tap">Tap to ask another question.</string>
 
-    <string name="ball_desc">Magic 8-Ball. Tap to ask.</string>
+    <string name="ball_desc">Answer Ball. Tap to ask.</string>
     <string name="answer_desc">Answer: %1$s. Tap to ask again.</string>
 
     <string-array name="answers">
-        <item>It is certain</item>
-        <item>It is decidedly so</item>
-        <item>Without a doubt</item>
-        <item>Yes, definitely</item>
-        <item>You may rely on it</item>
-        <item>As I see it, yes</item>
-        <item>Most likely</item>
-        <item>Outlook good</item>
-        <item>Yes</item>
-        <item>Signs point to yes</item>
-        <item>Reply hazy, try again</item>
-        <item>Ask again later</item>
-        <item>Better not tell you now</item>
-        <item>Cannot predict now</item>
-        <item>Concentrate and ask again</item>
-        <item>Don\'t count on it</item>
-        <item>My reply is no</item>
-        <item>My sources say no</item>
-        <item>Outlook not so good</item>
-        <item>Very doubtful</item>
+        <item>Yes, go for it!</item>
+        <item>All clear. Yes!</item>
+        <item>I like your chances</item>
+        <item>The answer is OK</item>
+        <item>Trust your gut: yes</item>
+        <item>Absolutely</item>
+        <item>Good news is coming</item>
+        <item>A big yes</item>
+        <item>Looks bright</item>
+        <item>Why not? Yes</item>
+        <item>Flip a coin</item>
+        <item>Sleep on it</item>
+        <item>Too close to call</item>
+        <item>Ask me after tea</item>
+        <item>Ask a friend first</item>
+        <item>Not this time</item>
+        <item>I would skip it</item>
+        <item>Nope</item>
+        <item>Hmm, no</item>
+        <item>Try another plan</item>
     </string-array>
 
     <string name="language">Language</string>

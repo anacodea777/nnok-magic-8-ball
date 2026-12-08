@@ -8,7 +8,7 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.nnok.magic8ball"
+        applicationId = "com.nnok.answerball"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
@@ -17,8 +17,20 @@ android {
         resourceConfigurations += listOf("en", "bn")
     }
 
+    // The release key lives outside the repo; CI passes it in through secrets.
+    val keystore = System.getenv("RELEASE_KEYSTORE")
+    if (keystore != null) {
+        signingConfigs.create("release") {
+            storeFile = file(keystore)
+            storePassword = System.getenv("RELEASE_PASSWORD")
+            keyAlias = "answerball"
+            keyPassword = System.getenv("RELEASE_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))

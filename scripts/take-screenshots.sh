@@ -5,7 +5,7 @@
 # Usage: bash scripts/take-screenshots.sh [output-dir]
 set -euo pipefail
 
-PKG=com.nnok.magic8ball
+PKG=com.nnok.answerball
 APK=app/build/outputs/apk/debug/app-debug.apk
 OUT=${1:-screenshots}
 mkdir -p "$OUT"
@@ -72,13 +72,13 @@ tap() { local xy; xy=$(find_view "$@"); adb shell input tap $xy; }
 
 launch() {
   adb shell am force-stop "$PKG"
-  adb shell am start -W -n "$PKG/.MainActivity" >/dev/null
+  adb shell am start -W -n "$PKG/com.nnok.magic8ball.MainActivity" >/dev/null
 }
 
 # launch_answer <index into the answers array>
 launch_answer() {
   adb shell am force-stop "$PKG"
-  adb shell am start -W -n "$PKG/.MainActivity" --ei demo_answer "$1" >/dev/null
+  adb shell am start -W -n "$PKG/com.nnok.magic8ball.MainActivity" --ei demo_answer "$1" >/dev/null
 }
 
 adb shell pm clear "$PKG" >/dev/null
