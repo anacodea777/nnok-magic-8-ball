@@ -6,6 +6,7 @@ $dir = Join-Path $env:USERPROFILE 'android-keys'
 $p12 = Join-Path $dir 'nnok-answer-ball.p12'
 $pwFile = Join-Path $dir 'nnok-answer-ball.password.txt'
 $openssl = 'C:\msys64\ucrt64\bin\openssl.exe'
+$env:OPENSSL_CONF = 'C:msys64Crt64etcsslopenssl.cnf'
 function Assert-Ok($what) { if ($LASTEXITCODE -ne 0) { throw "$what failed" } }
 
 New-Item -ItemType Directory -Force $dir | Out-Null
